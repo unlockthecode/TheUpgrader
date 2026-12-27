@@ -17,7 +17,7 @@
 | Statistics System | Persistent per-player stats: wins, losses, streaks, biggest win/loss, favorites |
 | **Stats GUI Shortcut** | **Quick access button in main GUI (slot 22, enchanted Blaze Rod)** |
 | **Fully Configurable Stats GUI** | **All slots for main menu, leaderboards, achievements, and server stats** |
-| Achievements | 28 achievements across 5 rarity tiers with celebration effects |
+| Achievements | 30 achievements across 5 rarity tiers with celebration effects |
 | Leaderboards | 8 categories: biggest win/loss, best streak, total wagered/won, net profit, total wins, win rate |
 | Smart Valuation | Recipe-based item values with 1.20/1.21+ material support |
 | Version Independent | Works on Paper 1.21+ with graceful fallbacks |
@@ -55,13 +55,7 @@
 
 - **View Stats**: Run `/upgrade stats` to open your personal statistics, or click the Stats button in the main GUI
 - **Leaderboards**: Compete with other players across 8 categories
-- **Achievements**: Unlock 28 achievements with rarity tiers (Common → Legendary)
-
-### Statistics & Achievements
-
-- **View Stats**: Run `/upgrade stats` to open your personal statistics
-- **Leaderboards**: Compete with other players across 8 categories
-- **Achievements**: Unlock 28 achievements with rarity tiers (Common → Legendary)
+- **Achievements**: Unlock 30 achievements with rarity tiers (Common → Legendary)
 
 ### Understanding Odds
 
@@ -126,30 +120,32 @@ Output: `target/theupgrader-1.0.jar`
 ```
 TheUpgrader/
 ├── src/main/java/com/unlockthecode/upgrader/
-│   ├── UpgraderPlugin.java           # Main plugin class
-│   ├── UpgraderGUI.java              # GUI implementation (54-slot chest)
-│   ├── UpgraderCommand.java          # Command handler
+│   ├── UpgraderPlugin.java           # Main plugin class (lifecycle, command + listener registration)
+│   ├── command/
+│   │   └── UpgraderCommand.java      # /upgrade subcommands (reload, set, get, stats)
 │   ├── config/
-│   │   └── UpgraderConfig.java       # Configuration management
+│   │   └── UpgraderConfig.java       # Configuration loading, validation, presets
+│   ├── gui/
+│   │   ├── UpgraderGUI.java          # Main GUI (54-slot chest), animation, catalog
+│   │   └── StatsGUI.java             # Statistics / leaderboard / achievement pages
 │   ├── value/
 │   │   ├── ItemValues.java           # Recipe-based valuation
 │   │   ├── UpgradeOdds.java          # Chance calculation
-│   │   └── ItemCategory.java         # Catalog categories
+│   │   └── ItemCategory.java         # Catalog categories (loaded from config.yml)
 │   ├── stats/
-│   │   ├── PlayerStats.java          # Per-player persistent statistics
-│   │   ├── StatsManager.java         # YAML storage manager
-│   │   ├── AchievementManager.java   # 28 achievements system
-│   │   ├── LeaderboardManager.java   # 8 leaderboard categories
-│   │   └── StatsGUI.java             # Statistics GUI (5 pages)
+│   │   ├── PlayerStats.java          # Per-player statistics model
+│   │   ├── StatsManager.java         # Persistence manager
+│   │   ├── AchievementManager.java   # 30 achievements, 5 rarity tiers
+│   │   └── LeaderboardManager.java   # 8 leaderboard categories
 │   ├── listener/
-│   │   ├── GUIListener.java          # Inventory click/drag handling
-│   │   └── AttemptLimiter.java       # Rate limiting
+│   │   ├── GUIListener.java          # Inventory click/drag/close handling
+│   │   └── AttemptLimiter.java       # Cooldowns and attempt limits
 │   └── util/
 │       └── VersionUtil.java          # Version-independent particles/sounds
 ├── src/main/resources/
-│   ├── plugin.yml                    # Plugin metadata
+│   ├── plugin.yml                    # Plugin metadata, commands, permissions
 │   └── config.yml                    # Default configuration
-└── pom.xml                           # Maven build file
+└── pom.xml                           # Maven build (shade plugin produces the distributable jar)
 ```
 
 ### API Integration
@@ -187,4 +183,4 @@ MIT License — see [LICENSE](LICENSE) for details.
 ## Support
 
 - **Issues**: [GitHub Issues](https://github.com/unlockthecode/TheUpgrader/issues)
-- **Wiki**: [Documentation](https://github.com/unlockthecode/TheUpgrader/wiki)
+- **Source**: browse the code above, or read `config.yml` — every tunable is documented inline
