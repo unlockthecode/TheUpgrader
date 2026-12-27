@@ -1,5 +1,13 @@
 # TheUpgrader
 
+<p align="center">
+  <img src="https://img.shields.io/badge/Java-21-E76F00?style=flat-square" alt="Java 21">
+  <img src="https://img.shields.io/badge/Paper-1.21.1-006E51?style=flat-square" alt="Paper 1.21.1">
+  <img src="https://img.shields.io/badge/Minecraft-1.21%2B-62BF9C?style=flat-square&logo=minecraft&logoColor=white" alt="Minecraft 1.21+">
+  <img src="https://img.shields.io/badge/Version-1.0-informational?style=flat-square" alt="Version 1.0">
+  <img src="https://img.shields.io/badge/License-MIT-blue?style=flat-square" alt="License: MIT">
+</p>
+
 **TheUpgrader** is a gambling-style item upgrade plugin for Paper servers from 1.21 to the latest version. Risk your items for a chance to upgrade them into better, more valuable ones. Featuring a sleek GUI, crate-style animations, win streaks, fireworks, statistics, achievements, leaderboards, and chat announcements for big wins.
 
 ## Features
